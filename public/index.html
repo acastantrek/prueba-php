@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triaje · Alltrek Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar__id">
+        <span class="topbar__mark" aria-hidden="true">△</span>
+        <div>
+            <h1>Triaje de soporte</h1>
+            <p>Alltrek Group · WhatsApp</p>
+        </div>
+    </div>
+
+    <div class="topbar__stats" id="stats" aria-live="polite"></div>
+
+    <div class="topbar__controls">
+        <input type="search" id="buscador" placeholder="Buscar cliente o mensaje…" autocomplete="off">
+        <select id="filtroCategoria">
+            <option value="">Todas las categorías</option>
+        </select>
+        <button id="btnRefresh" class="btn-refresh" type="button">↻ Reanalizar todo</button>
+    </div>
+</header>
+
+<main id="contenido">
+    <div class="estado-carga" id="estadoCarga">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Analizando conversaciones con IA…</p>
+        <p class="estado-carga__nota">Primera carga: puede tardar unos segundos por chat nuevo.</p>
+    </div>
+    <div class="lista-chats" id="listaChats" hidden></div>
+    <p class="sin-resultados" id="sinResultados" hidden>No hay chats que coincidan con el filtro.</p>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
