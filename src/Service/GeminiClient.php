@@ -82,7 +82,6 @@ final class GeminiClient implements LlmClientInterface
         $curlErrno = curl_errno($ch);
         $curlError = curl_error($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if ($curlErrno === CURLE_OPERATION_TIMEDOUT) {
             throw new LlmException('Timeout: Gemini no respondió a tiempo (' . $this->timeoutSeconds . 's)');

@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+// Analizar las ~50 conversaciones de mock_chats.json implica hacer esa
+// misma cantidad de llamadas HTTP secuenciales a Gemini, lo que supera de
+// sobra el max_execution_time por defecto de PHP (30s) y cortaría la
+// respuesta JSON a mitad de camino con un Fatal error.
+set_time_limit(0);
+
 // Autoload PSR-4 minimalista (sin dependencia de Composer): mapea el
 // namespace App\ a src/. Suficiente para el alcance de esta prueba.
 spl_autoload_register(static function (string $class): void {

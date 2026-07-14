@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+// Este endpoint solo debe emitir JSON: cualquier warning/notice de PHP
+// impreso en el cuerpo (display_errors) corrompería la respuesta.
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+
 require __DIR__ . '/../src/bootstrap.php';
 
 use App\Repository\ChatRepository;
