@@ -7,6 +7,13 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 
+// 50 chats con llamadas reales y secuenciales al LLM pueden tardar más que
+// el max_execution_time por defecto (30s en muchas configuraciones de PHP),
+// lo que cortaría el script a mitad de camino dejando al navegador esperando
+// una respuesta que nunca llega completa. Lo desactivamos para este endpoint.
+set_time_limit(0);
+ini_set('max_execution_time', '0');
+
 require __DIR__ . '/../src/bootstrap.php';
 
 use App\Repository\ChatRepository;
